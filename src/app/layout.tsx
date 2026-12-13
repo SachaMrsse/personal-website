@@ -16,7 +16,7 @@ export const metadata: Metadata = {
 };
 
 // Runs before first paint: marks JS as on and applies the saved language.
-const bootScript = `try{var d=document.documentElement;d.classList.add("js");if(localStorage.getItem("lang")==="fr")d.lang="fr"}catch(e){}`;
+const bootScript = `try{var d=document.documentElement;d.classList.add("js");var l=localStorage.getItem("lang");if(l==="fr"||l==="zh-Hans")d.lang=l}catch(e){}`;
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (

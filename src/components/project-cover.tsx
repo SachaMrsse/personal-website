@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import Image from "next/image";
 import { FRAMES } from "@/lib/frames";
 
@@ -41,7 +42,7 @@ function hash(s: string) {
 
 // A project's picture: its real photo when there is one, otherwise a cover in the banner's language,
 // with the project's two words. Mirrored and shifted per project so no two look the same.
-export function ProjectCover({ slug, image, words, label }: { slug: string; image?: string; words: [string, string]; label: string }) {
+export function ProjectCover({ slug, image, words, label }: { slug: string; image?: string; words: [string, string]; label: ReactNode }) {
   if (image) {
     return (
       <div className="relative aspect-[4/3] overflow-hidden bg-ink">

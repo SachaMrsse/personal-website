@@ -22,7 +22,7 @@ export function Footer() {
         <div>
           <p className="label text-muted"><span className="text-accent">[D]</span> Contact</p>
           <a href={`mailto:${profile.email}`} className="display mt-4 block text-display-l transition-colors hover:text-lime">
-            <T en="Let's talk." fr="Parlons-en." />
+            <T en="Let's talk." fr="Parlons-en." zh="聊聊吧。" />
           </a>
           <p className="mt-4 text-fg-2">{profile.email}</p>
         </div>

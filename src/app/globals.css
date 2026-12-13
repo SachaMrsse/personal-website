@@ -44,9 +44,10 @@
   --color-lime-2: #ecfaaf;
   --color-forest: #3f7052;
 
-  --font-sans: var(--font-instrument-sans);
-  --font-display: var(--font-instrument-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-cjk: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+  --font-sans: var(--font-instrument-sans), var(--font-cjk);
+  --font-display: var(--font-instrument-sans), var(--font-cjk);
+  --font-mono: var(--font-geist-mono), var(--font-cjk);
 
   --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
 
@@ -140,9 +141,13 @@ body::after {
   html.js .rise, html.js .reveal { visibility: hidden; }
 }
 
-/* Language: both are rendered, <html lang> picks one */
-html:not([lang="fr"]) .i18n-fr, html[lang="fr"] .i18n-en { display: none; }
-html:not([lang="fr"]) .lang-en, html[lang="fr"] .lang-fr { color: var(--fg); }
+/* Language: every one is rendered, <html lang> picks one */
+html:not([lang="fr"]) .i18n-fr,
+html:not([lang="zh-Hans"]) .i18n-zh,
+html:is([lang="fr"], [lang="zh-Hans"]) .i18n-en { display: none; }
+/* Chinese: no negative tracking on headings, a little more line height for the characters */
+html[lang="zh-Hans"] .display { letter-spacing: 0; line-height: 1.1; }
+html[lang="zh-Hans"] body { line-height: 1.7; }
 
 /* Intro: hidden once it has played (also when coming back to the home page inside the site),
    and without JS, where it could never play or be skipped */
@@ -154,3 +159,4 @@ html[data-intro="off"] .intro, html:not(.js) .intro { display: none; }
 
 /* experience: names scrolling in a band (two copies, so it loops seamlessly) */
 @keyframes marquee { to { translate: -50% 0; } }
+@keyframes fade-up { from { opacity: 0; translate: 0 8px; } }

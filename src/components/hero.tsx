@@ -9,7 +9,7 @@ import { useEffect, useRef, useState } from "react";
 import { FRAMES } from "@/lib/frames";
 import { useFrames } from "@/lib/use-frames";
 import { onIntroDone } from "./intro";
-import { T } from "./t";
+import { T, t } from "./t";
 
 gsap.registerPlugin(useGSAP);
 
@@ -57,16 +57,17 @@ export function Hero() {
             <T
               en="Final-year Master's student and former co-founder. Three years between customers, product and data in French startups. Now looking for the team where I'll learn the most."
               fr="Étudiant en dernière année de Master et ancien co-fondateur. Trois ans entre clients, produit et data dans des startups françaises. Je cherche maintenant l'équipe où j'apprendrai le plus."
+              zh="硕士最后一年在读，曾经联合创业。在法国初创公司的客户、产品和数据之间工作了三年。现在，我在寻找能让我学到最多的团队。"
             />
           </p>
           <div className="reveal mt-8 flex flex-wrap gap-2">
             {profile.cv && (
               <a href={profile.cv} download className="btn btn-primary btn-down">
-                <T en="Download CV" fr="Télécharger le CV" /> <ArrowDown />
+                <T en="Download CV" fr="Télécharger le CV" zh="下载简历" /> <ArrowDown />
               </a>
             )}
             <a href={`mailto:${profile.email}`} className={`btn ${profile.cv ? "btn-ghost" : "btn-primary"}`}>
-              <T en="Get in touch" fr="Me contacter" /> <ArrowUpRight />
+              <T en="Get in touch" fr="Me contacter" zh="联系我" /> <ArrowUpRight />
             </a>
           </div>
         </div>
@@ -74,15 +75,15 @@ export function Hero() {
         <dl className="reveal grid grid-cols-2 border-t border-line sm:grid-cols-4">
           {profile.keyFacts.map((f, i) => (
             <div key={f.label.en} className={`pt-4 pb-1 ${i % 2 ? "pl-4" : "pr-4"} sm:px-4 sm:first:pl-0 ${i ? "sm:border-l sm:border-line" : ""}`}>
-              <dt className="label text-muted"><T en={f.label.en} fr={f.label.fr} /></dt>
+              <dt className="label text-muted">{t(f.label)}</dt>
               <dd className="mt-1.5 text-body leading-snug">
                 {f.href ? (
                   <a href={f.href} target="_blank" rel="noreferrer" className="group inline-flex items-start gap-1 hover:text-accent">
-                    <span><T en={f.value.en} fr={f.value.fr} /></span>
+                    <span>{t(f.value)}</span>
                     <ArrowUpRight className="mt-0.5 size-3.5 shrink-0 text-muted transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-accent" />
                   </a>
                 ) : (
-                  <T en={f.value.en} fr={f.value.fr} />
+                  t(f.value)
                 )}
               </dd>
             </div>
@@ -104,7 +105,7 @@ export function Hero() {
           />
         ))}
         <figcaption className="theme-dark label absolute inset-x-0 bottom-0 flex justify-between bg-ink/60 px-5 py-3 backdrop-blur-sm sm:px-8">
-          <span><T en="Life, in motion" fr="La vie, en mouvement" /></span>
+          <span><T en="Life, in motion" fr="La vie, en mouvement" zh="流动的生活" /></span>
           <span className="tabular-nums text-muted">{String(FRAMES.length - frame).padStart(2, "0")} / {FRAMES.length}</span>
         </figcaption>
       </figure>

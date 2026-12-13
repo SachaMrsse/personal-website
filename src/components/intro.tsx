@@ -162,9 +162,9 @@ export function Intro() {
         </div>
         <div />
         <div className="flex items-end justify-between">
-          <span className="text-muted"><T en={`${FRAMES.length} frames of everyday life`} fr={`${FRAMES.length} images de la vie`} /></span>
+          <span className="text-muted"><T en={`${FRAMES.length} frames of everyday life`} fr={`${FRAMES.length} images de la vie`} zh={`${FRAMES.length} 帧日常生活`} /></span>
           <button type="button" onClick={() => tl.current?.progress(1)} className="text-muted transition-colors hover:text-fg">
-            <T en="Skip intro" fr="Passer l'intro" />
+            <T en="Skip intro" fr="Passer l'intro" zh="跳过开场" />
           </button>
         </div>
       </div>

@@ -4,7 +4,8 @@ import { entries, FROM, span, type TimelineItem } from "@content/experience";
 import { ArrowUpRight } from "lucide-react";
 import { motion } from "motion/react";
 import { useState, useSyncExternalStore } from "react";
-import { T } from "./t";
+import { period } from "@/lib/period";
+import { T, t } from "./t";
 
 const TO = 2028; // exclusive
 const TOTAL = (TO - FROM) * 12;
@@ -18,15 +19,22 @@ const monthNow = () => {
 };
 const pct = (m: number) => `${(m / TOTAL) * 100}%`;
 
-type Row = TimelineItem & { id: string; span: [number, number] };
-// One row per role, degree or event. Sorted by end date, so what is still running (NEOMA, until 2027) sits on top,
-// then by start date.
+const NEXT_MONTHS = 6; // length of the open bar drawn for the next step
+
+type Row = TimelineItem & { id: string; span: [number, number]; bars: [number, number][] };
+// One row per role, degree or event, newest start first (like the rest of the site).
+// A row can have several bars: NEOMA pauses while I am on exchange or in an internship.
 const rows: Row[] = entries
-  .map((t) => ({ ...t, id: `${t.org}-${t.period}`, span: span(t.period) }))
-  .sort((a, b) => b.span[1] - a.span[1] || b.span[0] - a.span[0]);
+  .map((t) => {
+    const s = span(t.period);
+    const bars = t.segments ? t.segments.map(span) : t.next ? [[s[0], s[0] + NEXT_MONTHS] as [number, number]] : [s];
+    return { ...t, id: `${t.org}-${t.period}`, span: s, bars };
+  })
+  .sort((a, b) => b.span[0] - a.span[0] || b.span[1] - a.span[1]);
 
 // The organisation's name, linked to its site when we have one.
 function Org({ r }: { r: Row }) {
+  if (r.next) return <T en="Next step" fr="Prochaine étape" zh="下一步" />;
   if (!r.url) return <>{r.org}</>;
   return (
     <a href={r.url} target="_blank" rel="noreferrer" className="link inline-flex items-center gap-1">
@@ -44,10 +52,10 @@ export function CareerChart() {
   return (
     <div>
       <div className="label flex flex-wrap items-center gap-5 text-muted">
-        <span className="flex items-center gap-2"><span className="h-2 w-4 bg-blue" /> <T en="Work" fr="Expérience" /></span>
-        <span className="flex items-center gap-2"><span className="h-2 w-4 bg-forest" /> <T en="Education" fr="Études" /></span>
-        <span className="flex items-center gap-2"><span className="size-2 rotate-45 bg-fg" /> <T en="Event" fr="Événement" /></span>
-        <span className="flex items-center gap-2"><span className="h-3 w-px bg-lime" /> <T en="Today" fr="Aujourd'hui" /></span>
+        <span className="flex items-center gap-2"><span className="h-2 w-4 bg-blue" /> <T en="Work" fr="Expérience" zh="工作" /></span>
+        <span className="flex items-center gap-2"><span className="h-2 w-4 bg-forest" /> <T en="Education" fr="Études" zh="教育" /></span>
+        <span className="flex items-center gap-2"><span className="size-2 rotate-45 bg-fg" /> <T en="Event" fr="Événement" zh="活动" /></span>
+        <span className="flex items-center gap-2"><span className="h-3 w-px bg-lime" /> <T en="Today" fr="Aujourd'hui" zh="今天" /></span>
       </div>
 
       <div className="relative mt-6 grid grid-cols-[9rem_1fr] sm:grid-cols-[15rem_1fr]">
@@ -66,36 +74,41 @@ export function CareerChart() {
         </div>
 
         {rows.map((r, i) => {
-          const event = r.kind === "milestone";
-          // Where to write the period: after the mark, before it when it would run off the right edge,
-          // or on the bar itself when the bar fills nearly the whole axis.
-          const late = r.span[1] / TOTAL > 0.72;
-          const inside = late && r.span[0] / TOTAL < 0.3;
+          const event = r.kind === "milestone" && !r.next;
+          // Where to write the period: after the last bar, before the first one when it would run off the right edge,
+          // or on the bar itself when one bar fills nearly the whole axis.
+          const first = r.bars[0][0];
+          const last = r.bars[r.bars.length - 1][1];
+          const late = last / TOTAL > 0.72;
+          const inside = late && first / TOTAL < 0.3;
           const dim = active && active !== r.id ? "opacity-35" : "";
           return (
             <div key={r.id} className="contents" onMouseEnter={() => setActive(r.id)} onMouseLeave={() => setActive(null)}>
               <div className={`min-w-0 border-b border-line py-2.5 pr-3 transition-opacity ${dim}`}>
                 <p className="truncate text-small leading-tight"><Org r={r} /></p>
-                <p className="truncate text-small leading-tight text-muted">{r.title}</p>
+                <p className="truncate text-small leading-tight text-muted">{t(r.title)}</p>
               </div>
-              <div role="img" aria-label={`${r.title}, ${r.org}, ${r.period}`} className={`relative border-b border-line transition-opacity ${dim}`}>
+              <div className={`relative border-b border-line transition-opacity ${dim}`}>
                 {event ? (
                   <span className="absolute top-1/2 -ml-[5px] block size-2.5 -translate-y-1/2 rotate-45 bg-fg" style={{ left: pct(r.span[0] + 0.5) }} />
                 ) : (
-                  <motion.span
-                    initial={{ scaleX: 0 }}
-                    whileInView={{ scaleX: 1 }}
-                    viewport={{ once: true, margin: "-15% 0px" }}
-                    transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1], delay: i * 0.05 }}
-                    className={`absolute top-1/2 block h-2.5 -translate-y-1/2 origin-left ${COLOR[r.kind as keyof typeof COLOR]}`}
-                    style={{ left: pct(r.span[0]), width: pct(r.span[1] - r.span[0]) }}
-                  />
+                  r.bars.map(([s, e]) => (
+                    <motion.span
+                      key={s}
+                      initial={{ scaleX: 0 }}
+                      whileInView={{ scaleX: 1 }}
+                      viewport={{ once: true, margin: "-15% 0px" }}
+                      transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1], delay: i * 0.05 }}
+                      className={`absolute top-1/2 block h-2.5 -translate-y-1/2 origin-left ${r.next ? "border border-dashed border-blue" : COLOR[r.kind as keyof typeof COLOR]}`}
+                      style={{ left: pct(s), width: pct(e - s) }}
+                    />
+                  ))
                 )}
                 <span
                   className={`label absolute top-1/2 hidden -translate-y-1/2 whitespace-nowrap text-muted md:block ${inside ? "ml-3 bg-bg px-2" : late ? "pr-3" : "pl-3"}`}
-                  style={inside ? { left: pct(r.span[0]) } : late ? { right: `calc(100% - ${pct(r.span[0])})` } : { left: pct(event ? r.span[0] + 0.5 : r.span[1]) }}
+                  style={inside ? { left: pct(first) } : late ? { right: `calc(100% - ${pct(first)})` } : { left: pct(event ? first + 0.5 : last) }}
                 >
-                  {r.period}
+                  {t(period(r.period))}
                 </span>
               </div>
             </div>
@@ -104,20 +117,20 @@ export function CareerChart() {
       </div>
 
       <details className="mt-6">
-        <summary className="label cursor-pointer text-muted hover:text-fg"><T en="View as table" fr="Voir en tableau" /></summary>
+        <summary className="label cursor-pointer text-muted hover:text-fg"><T en="View as table" fr="Voir en tableau" zh="以表格查看" /></summary>
         <table className="mt-4 w-full text-left text-small">
           <thead className="label text-muted">
             <tr>
-              <th className="py-2 font-normal"><T en="Period" fr="Période" /></th>
-              <th className="font-normal"><T en="Role" fr="Rôle" /></th>
-              <th className="font-normal"><T en="Organisation" fr="Organisation" /></th>
+              <th className="py-2 font-normal"><T en="Period" fr="Période" zh="时间" /></th>
+              <th className="font-normal"><T en="Role" fr="Rôle" zh="职位" /></th>
+              <th className="font-normal"><T en="Organisation" fr="Organisation" zh="机构" /></th>
             </tr>
           </thead>
           <tbody>
             {rows.map((r) => (
               <tr key={r.id} className="border-t border-line">
-                <td className="py-2 pr-4 whitespace-nowrap text-muted">{r.period}</td>
-                <td className="pr-4">{r.title}</td>
+                <td className="py-2 pr-4 whitespace-nowrap text-muted">{t(period(r.period))}</td>
+                <td className="pr-4">{t(r.title)}</td>
                 <td><Org r={r} /></td>
               </tr>
             ))}

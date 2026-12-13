@@ -20,7 +20,7 @@ export default function Home() {
         <Hero />
         <Story />
         <section aria-label="Career timeline" className="border-b border-line">
-          <SectionHead n={career} label={<T en="Career, as data" fr="Le parcours, en données" />} note="2022 → 2027" />
+          <SectionHead n={career} label={<T en="Timeline" fr="Parcours" zh="时间线" />} note="2022 - 2027" />
           <div className="frame gutter py-12">
             <CareerChart />
           </div>

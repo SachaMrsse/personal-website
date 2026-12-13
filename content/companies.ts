@@ -1,5 +1,5 @@
 // Companies and startups I like, as a small database. Shown inside "What I like" > Finance, VC & startups.
-// TODO(Sacha): add the companies you like. One line each; `why` is your own words.
+// Empty for now: the table only shows once a company is listed.
 
 export type Company = {
   name: string;

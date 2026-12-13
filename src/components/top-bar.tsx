@@ -7,10 +7,10 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { Clock } from "./clock";
 import { ContactMenu } from "./contact-menu";
-import { LangToggle } from "./lang-toggle";
+import { LangMenu } from "./lang-menu";
 import { Logo } from "./logo";
 import { num, sections } from "@/lib/sections";
-import { T } from "./t";
+import { T, t } from "./t";
 
 // Sticky ruled header. Desktop: mark on the left; sections, language and the contact menu on the right.
 // Mobile: mark, language, and a menu that opens the same sections full screen.
@@ -54,7 +54,7 @@ export function TopBar() {
                     aria-current={current ? "page" : undefined}
                     className={`group relative flex items-center text-small transition-colors hover:text-fg ${current ? "text-fg" : "text-muted"}`}
                   >
-                    <T en={s.label} fr={s.labelFr} />
+                    {t(s.label)}
                     <span
                       className={`absolute inset-x-0 -bottom-px h-px origin-left bg-fg transition-transform duration-500 ease-(--ease-out-soft) ${current ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100"}`}
                     />
@@ -64,7 +64,7 @@ export function TopBar() {
             </nav>
 
             <div className="flex items-center gap-4">
-              <LangToggle />
+              <LangMenu />
               <div className="hidden sm:block">
                 <ContactMenu />
               </div>
@@ -75,7 +75,7 @@ export function TopBar() {
                 aria-controls="mobile-menu"
                 className="btn btn-sm btn-ghost lg:hidden"
               >
-                {open ? <T en="Close" fr="Fermer" /> : "Menu"}
+                {open ? <T en="Close" fr="Fermer" zh="关闭" /> : <T en="Menu" fr="Menu" zh="菜单" />}
               </button>
             </div>
           </div>
@@ -100,7 +100,7 @@ export function TopBar() {
                 >
                   <span className="label text-accent">{num(i)}</span>
                   <span className="display text-display-s">
-                    <T en={s.label} fr={s.labelFr} />
+                    {t(s.label)}
                   </span>
                   <ArrowRight className="ml-auto size-5 self-center text-muted transition-transform group-hover:translate-x-1" />
                 </Link>
@@ -109,7 +109,7 @@ export function TopBar() {
           </ol>
           <div className="gutter mt-auto flex items-center justify-between gap-4 border-t border-line py-5">
             <span className="label text-muted">
-              <T en="Shanghai" fr="Shanghai" /> · <Clock />
+              <T en="Shanghai" fr="Shanghai" zh="上海" /> · <Clock />
             </span>
             <a
               href={`mailto:${profile.email}`}

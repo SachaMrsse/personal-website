@@ -58,16 +58,16 @@ export function ContactMenu() {
         inert={!open}
         className="theme-dark absolute top-full right-0 z-50 mt-2 w-72 border border-line shadow-pop transition-[opacity,translate,clip-path] duration-300 ease-(--ease-out-soft) [clip-path:inset(0_0_100%_0)] -translate-y-1 opacity-0 data-open:translate-y-0 data-open:opacity-100 data-open:[clip-path:inset(0_0_0_0)]"
       >
-        <p className="label px-4 pt-4 pb-2 text-muted"><T en="Write to me" fr="M'écrire" /></p>
+        <p className="label px-4 pt-4 pb-2 text-muted"><T en="Write to me" fr="M'écrire" zh="给我写信" /></p>
         <a href={`mailto:${profile.email}`} onClick={() => setOpen(false)} className={row}>
-          <T en="Send an email" fr="Envoyer un email" /> <ArrowUpRight className="size-4 text-muted" />
+          <T en="Send an email" fr="Envoyer un email" zh="发送邮件" /> <ArrowUpRight className="size-4 text-muted" />
         </a>
         <button type="button" onClick={copy} className={`${row} w-full text-left`} aria-live="polite">
-          <span className="truncate">{copied ? <T en="Copied" fr="Copié" /> : profile.email}</span>
+          <span className="truncate">{copied ? <T en="Copied" fr="Copié" zh="已复制" /> : profile.email}</span>
           {copied ? <Check className="size-4 text-lime" /> : <Copy className="size-4 text-muted" />}
         </button>
 
-        <p className="label mt-1 border-t border-line px-4 pt-4 pb-2 text-muted"><T en="Elsewhere" fr="Ailleurs" /></p>
+        <p className="label mt-1 border-t border-line px-4 pt-4 pb-2 text-muted"><T en="Elsewhere" fr="Ailleurs" zh="其他平台" /></p>
         <a href={profile.links.linkedin} target="_blank" rel="noreferrer" onClick={() => setOpen(false)} className={row}>
           LinkedIn <ArrowUpRight className="size-4 text-muted" />
         </a>
@@ -76,7 +76,7 @@ export function ContactMenu() {
         </a>
         {profile.cv && (
           <a href={profile.cv} download onClick={() => setOpen(false)} className={`${row} mb-2`}>
-            <T en="Download CV" fr="Télécharger le CV" /> <ArrowDown className="size-4 text-muted" />
+            <T en="Download CV" fr="Télécharger le CV" zh="下载简历" /> <ArrowDown className="size-4 text-muted" />
           </a>
         )}
       </div>
