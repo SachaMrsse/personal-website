@@ -11,8 +11,12 @@ export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: { default: "Sacha Mairesse", template: "%s · Sacha Mairesse" },
   description:
-    "Sacha Mairesse: final-year Master student at NEOMA and former co-founder. Experience, projects, CV and notes on how venture capital firms think.",
-  openGraph: { title: "Sacha Mairesse", description: "Final-year Master student, former co-founder.", type: "website" },
+    "Sacha Mairesse: final-year Master student at NEOMA and Shanghai University, co-founder of Antoo. Looking for a 6-month internship from February 2027, in tech or venture capital.",
+  openGraph: {
+    title: "Sacha Mairesse",
+    description: "Startups, tech and venture capital. Looking for a 6-month internship from February 2027.",
+    type: "website",
+  },
 };
 
 // Runs before first paint: marks JS as on and applies the saved language.

@@ -5,7 +5,7 @@ import type { Metadata } from "next";
 import { LikesExplorer } from "@/components/likes-explorer";
 import { SectionPage } from "@/components/section-page";
 
-export const metadata: Metadata = { title: "What I like" };
+export const metadata: Metadata = { title: "What I like", description: "Venture capital, chess, poker, travel and learning: what I like outside the CV, and why." };
 
 export default function LikesPage() {
   return (

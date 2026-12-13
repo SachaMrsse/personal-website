@@ -8,7 +8,7 @@ import { T, t } from "@/components/t";
 import { FRAMES } from "@/lib/frames";
 import { num } from "@/lib/sections";
 
-export const metadata: Metadata = { title: "About" };
+export const metadata: Metadata = { title: "About", description: "My path in four parts, one strength, one weakness, and the books I keep coming back to." };
 
 export default function AboutPage() {
   return (

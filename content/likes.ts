@@ -40,10 +40,16 @@ export const likes: Like[] = [
         fr: "J'aime voyager et découvrir d'autres cultures. Mes études m'ont emmené de la France à l'Estonie puis en Chine.",
       zh: "我喜欢旅行，喜欢了解不同的文化。求学之路带我从法国到爱沙尼亚，再到中国。",
     },
+      {
+        en: "In China, a summer job paid for trips to Shenzhen, Guangzhou, Hangzhou, Beijing and Chongqing. Next, a more remote province. Every culture gives me a different way of seeing things.",
+        fr: "En Chine, mon job d'été m'a payé des voyages à Shenzhen, Canton, Hangzhou, Pékin et Chongqing. Prochaine étape : une province plus éloignée. Chaque culture m'ouvre une autre façon de voir les choses.",
+        zh: "在中国，暑期打工攒下的钱让我去了深圳、广州、杭州、北京和重庆。下一站：一个更偏远的省份。每一种文化都让我换一个角度看世界。",
+      },
     ],
     frame: 7,
     facts: [
       { label: { en: "Lived in", fr: "J'ai vécu en", zh: "生活过的国家" }, value: { en: "France, Estonia, China", fr: "France, Estonie, Chine", zh: "法国、爱沙尼亚、中国" } },
+      { label: { en: "In China", fr: "En Chine", zh: "在中国" }, value: { en: "Shanghai, Shenzhen, Guangzhou, Hangzhou, Beijing, Chongqing", fr: "Shanghai, Shenzhen, Canton, Hangzhou, Pékin, Chongqing", zh: "上海、深圳、广州、杭州、北京、重庆" } },
       { label: { en: "Citizen", fr: "Nationalités", zh: "国籍" }, value: { en: "France & New Zealand", fr: "France & Nouvelle-Zélande", zh: "法国和新西兰" } },
       { label: { en: "Languages", fr: "Langues", zh: "语言" }, value: { en: "French, English, Mandarin (beginner)", fr: "Français, anglais, mandarin (débutant)", zh: "法语、英语、中文（初学）" } },
     ],
@@ -101,9 +107,9 @@ export const likes: Like[] = [
       zh: "我的目标是在顶尖院校攻读金融硕士，专攻投资与管理方向：风险投资、私募股权、并购和财富管理。",
     },
       {
-        en: "Having co-founded Antoo, I pay as much attention to the questions investors ask as to the pitch itself. These are the venture firms I follow. Independent notes: I am not affiliated with these firms and I am not an investor.",
-        fr: "Après avoir co-fondé Antoo, je fais autant attention aux questions des investisseurs qu'au pitch lui-même. Voici les fonds que je suis. Notes indépendantes : je ne suis lié à aucun de ces fonds et je ne suis pas investisseur.",
-      zh: "联合创办 Antoo 之后，我对投资人提出的问题和路演本身同样重视。下面是我关注的风险投资机构。这些都是个人笔记：我与这些机构没有任何关系，也不是投资人。",
+        en: "Having co-founded Antoo, I pay as much attention to the questions investors ask as to the pitch itself. These are the venture firms I follow, starting with two French ones I admire: Kima Ventures and Founders Future. Independent notes: I am not affiliated with these firms and I am not an investor.",
+        fr: "Après avoir co-fondé Antoo, je fais autant attention aux questions des investisseurs qu'au pitch lui-même. Voici les fonds que je suis, à commencer par deux fonds français que j'admire : Kima Ventures et Founders Future. Notes indépendantes : je ne suis lié à aucun de ces fonds et je ne suis pas investisseur.",
+      zh: "联合创办 Antoo 之后，我对投资人提出的问题和路演本身同样重视。下面是我关注的风险投资机构，首先是两家我很欣赏的法国基金：Kima Ventures 和 Founders Future。这些都是个人笔记：我与这些机构没有任何关系，也不是投资人。",
     },
       {
         en: "Next for this page: case studies, a detailed look at each fund and at the creators I follow, and then my own posts.",

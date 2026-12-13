@@ -1,4 +1,4 @@
-import { entries, highlights, places, type TimelineItem } from "@content/experience";
+import { entries, highlights, places, sideJobs, type TimelineItem } from "@content/experience";
 import { profile } from "@content/profile";
 import { projects } from "@content/projects";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
@@ -10,7 +10,7 @@ import { SectionPage, Subhead } from "@/components/section-page";
 import { T, t } from "@/components/t";
 import { period } from "@/lib/period";
 
-export const metadata: Metadata = { title: "Experience" };
+export const metadata: Metadata = { title: "Experience", description: "Roles, a hackathon and events: three years in startups and small companies, plus Antoo, the startup I co-founded." };
 
 // Most recent first, like a CV.
 // Roles, plus the events worth a full card (the hackathon); the smaller events are listed below.
@@ -80,41 +80,59 @@ export default function ExperiencePage() {
       <Subhead><T en="Events" fr="Événements" zh="活动" /></Subhead>
       <ul>
         {milestones.map((m) => (
-          <li key={m.title.en} className="group grid gap-3 border-t border-line py-6 md:grid-cols-[10rem_1fr_auto] md:gap-8">
-            <div className="flex items-center gap-3 md:items-start">
-              <OrgMark name={m.org} logo={m.logo} className="size-9" />
-              <span className="label text-muted md:pt-1">{t(period(m.period))}</span>
-            </div>
-            <div>
-              <p className="text-lead tracking-tight">
-                {t(m.title)}{" "}
-                <span className="text-muted">
-                  ·{" "}
-                  {m.url ? (
-                    <a href={m.url} target="_blank" rel="noreferrer" className="link inline-flex items-center gap-1">
-                      {m.org} <ArrowUpRight className="size-4" />
-                    </a>
-                  ) : (
-                    m.org
-                  )}
-                </span>
-              </p>
-              {m.points?.map((p) => <p key={p.en} className="mt-1 text-fg-2">{t(p)}</p>)}
-              {m.links && (
-                <div className="mt-3 flex flex-wrap gap-2">
-                  {m.links.map((l) => (
-                    <a key={l.href} href={l.href} target="_blank" rel="noreferrer" className="chip">
-                      {t(l.label)} <ArrowUpRight />
-                    </a>
-                  ))}
-                </div>
-              )}
-            </div>
-            <span className="label text-muted md:pt-1">{t(m.place)}</span>
-          </li>
+          <SmallItem key={m.title.en} m={m} />
         ))}
       </ul>
+
+      {sideJobs.length > 0 && (
+        <>
+          <Subhead><T en="On the side" fr="À côté" zh="其他经历" /></Subhead>
+          <ul>
+            {sideJobs.map((m) => (
+              <SmallItem key={m.title.en} m={m} />
+            ))}
+          </ul>
+        </>
+      )}
     </SectionPage>
+  );
+}
+
+// An event or a side job: one line, smaller than a role.
+function SmallItem({ m }: { m: TimelineItem }) {
+  return (
+<li className="group grid gap-3 border-t border-line py-6 md:grid-cols-[10rem_1fr_auto] md:gap-8">
+          <div className="flex items-center gap-3 md:items-start">
+            <OrgMark name={m.org} logo={m.logo} className="size-9" />
+            <span className="label text-muted md:pt-1">{t(period(m.period))}</span>
+          </div>
+          <div>
+            <p className="text-lead tracking-tight">
+              {t(m.title)}{" "}
+              <span className="text-muted">
+                ·{" "}
+                {m.url ? (
+                  <a href={m.url} target="_blank" rel="noreferrer" className="link inline-flex items-center gap-1">
+                    {m.org} <ArrowUpRight className="size-4" />
+                  </a>
+                ) : (
+                  m.org
+                )}
+              </span>
+            </p>
+            {m.points?.map((p) => <p key={p.en} className="mt-1 text-fg-2">{t(p)}</p>)}
+            {m.links && (
+              <div className="mt-3 flex flex-wrap gap-2">
+                {m.links.map((l) => (
+                  <a key={l.href} href={l.href} target="_blank" rel="noreferrer" className="chip">
+                    {t(l.label)} <ArrowUpRight />
+                  </a>
+                ))}
+              </div>
+            )}
+          </div>
+          <span className="label text-muted md:pt-1">{t(m.place)}</span>
+        </li>
   );
 }
 

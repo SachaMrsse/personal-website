@@ -22,6 +22,8 @@ export type Fund = {
 
 // Starting list, not a ranking. Profiles are filled in one by one from original sources.
 export const funds: Fund[] = [
+  { slug: "kima", name: "Kima Ventures", site: "https://www.kimaventures.com", status: "in-progress", sources: [] },
+  { slug: "founders-future", name: "Founders Future", site: "https://www.foundersfuture.com", status: "in-progress", sources: [] },
   { slug: "accel", name: "Accel", site: "https://www.accel.com", status: "in-progress", sources: [] },
   { slug: "sequoia", name: "Sequoia Capital", site: "https://www.sequoiacap.com", status: "in-progress", sources: [] },
   { slug: "blackbird", name: "Blackbird Ventures", site: "https://www.blackbird.vc", status: "in-progress", sources: [] },

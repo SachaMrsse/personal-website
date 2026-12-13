@@ -27,6 +27,16 @@ export const education: Stop[] = [
         fr: "Visites d'entreprises chez IKEA Chine et ZucZug. La French Tech Shanghai, Founders Pitch, Green Next.",
         zh: "参访宜家中国和素然（ZucZug）。参加 La French Tech Shanghai、Founders Pitch 和 Green Next 活动。",
       },
+      {
+        en: "Start2 pitch events and the German Night at WeWork.",
+        fr: "Soirées de pitch Start2 et la German Night au WeWork.",
+        zh: "参加 Start2 路演活动，以及 WeWork 的德国之夜（German Night）。",
+      },
+      {
+        en: "Study trip to Shenzhen: InnovNext, Robot Valley, MuShenzhen and S-Tron, where I tried an exoskeleton. Then my first hackathon.",
+        fr: "Voyage d'études à Shenzhen : InnovNext, Robot Valley, MuShenzhen et S-Tron, où j'ai testé un exosquelette. Puis mon premier hackathon.",
+        zh: "深圳学习之旅：参访 InnovNext、机器人谷、MuShenzhen 和 S-Tron，在那里亲身体验了外骨骼。随后参加了我的第一场黑客松。",
+      },
     ],
     links: [
       { label: { en: "Programme", fr: "Programme", zh: "项目介绍" }, href: "https://utseus.shu.edu.cn/en/Education_en/IE2_for_master.htm" },

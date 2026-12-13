@@ -6,7 +6,7 @@ import type { ReactNode } from "react";
 import { SectionPage } from "@/components/section-page";
 import { type L, T, t } from "@/components/t";
 
-export const metadata: Metadata = { title: "Projects" };
+export const metadata: Metadata = { title: "Projects", description: "Case studies: Antoo, an AI agents hackathon in Shenzhen, a funding data pipeline, KPI dashboards and this website." };
 
 // Most recent first. Each project: its picture, the facts, direct links, and the full case study on demand.
 export default function ProjectsPage() {

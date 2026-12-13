@@ -131,7 +131,18 @@ const all: Project[] = [
         zh: "让人类掌握决定权：数字孪生负责模拟，智能体提出建议，最终由人来决定。",
       },
     ],
-    contribution: [{ en: "Details coming soon.", fr: "Détails à venir.", zh: "详情即将更新。" }],
+    contribution: [
+      {
+        en: "Built the OpenClaw AI agents: the crew that reads the twin, weighs the options and proposes actions.",
+        fr: "J'ai créé les agents IA OpenClaw : l'équipe qui lit le jumeau, pèse les options et propose des actions.",
+        zh: "搭建了 OpenClaw AI 智能体：由它们读取数字孪生、权衡方案并提出行动建议。",
+      },
+      {
+        en: "Designed the interface with Claude Code.",
+        fr: "J'ai conçu l'interface avec Claude Code.",
+        zh: "使用 Claude Code 设计了界面。",
+      },
+    ],
     stack: [
       { en: "AI agents", fr: "Agents IA", zh: "AI 智能体" },
       { en: "Next.js", fr: "Next.js", zh: "Next.js" },
@@ -141,7 +152,6 @@ const all: Project[] = [
       { label: { en: "OpenFactory on GitHub", fr: "OpenFactory sur GitHub", zh: "GitHub 上的 OpenFactory" }, href: "https://github.com/Ldvccc/OpenFactory" },
       { label: { en: "ClawCon event", fr: "Événement ClawCon", zh: "ClawCon 活动" }, href: "https://luma.com/9dvpb26c" },
     ],
-    draft: true,
   },
   {
     slug: "funding-pipeline",

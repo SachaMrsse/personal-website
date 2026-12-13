@@ -23,6 +23,7 @@ export type TimelineItem = {
   segments?: string[]; // when the item ran in several stretches (NEOMA between exchanges and internships)
   featured?: boolean; // an event shown with the roles on the Experience page
   hidden?: boolean; // kept for later, not shown on the site
+  side?: boolean; // a side job: listed small at the bottom of Experience, not in the roles or the chart
 };
 
 // Official page of the French National Student-Entrepreneur Status (awarded twice, for Antoo).
@@ -70,6 +71,7 @@ export const timeline: TimelineItem[] = [
     title: { en: "Summer job, restaurant team member", fr: "Job d'été, employé polyvalent en restauration", zh: "暑期工，餐厅全能员工" },
     org: "Vagues & Océanes",
     logo: "/marks/vagues-oceanes.png",
+    side: true,
     place: { en: "Sarlat, France", fr: "Sarlat, France", zh: "法国萨尔拉" },
     summary: {
       en: "A summer job to fund my semester in China.",
@@ -81,6 +83,11 @@ export const timeline: TimelineItem[] = [
         en: "Worked almost every day all summer, with one day off a week.",
         fr: "J'ai travaillé presque tous les jours de l'été, avec un seul jour de repos par semaine.",
         zh: "整个夏天几乎每天上班，每周只休息一天。",
+      },
+      {
+        en: "That money took me to Guangzhou, Hangzhou, Beijing and Chongqing. With what's left, I'm planning a trip to a more remote province.",
+        fr: "Cet argent m'a permis de voyager à Canton, Hangzhou, Pékin et Chongqing. Avec ce qu'il reste, je prépare un voyage dans une province plus éloignée.",
+        zh: "这笔钱让我去了广州、杭州、北京和重庆。剩下的钱，我打算去一个更偏远的省份旅行。",
       },
     ],
   },
@@ -98,6 +105,16 @@ export const timeline: TimelineItem[] = [
         en: "Company visits to IKEA China and ZucZug. La French Tech Shanghai, Founders Pitch, Green Next.",
         fr: "Visites d'entreprises chez IKEA Chine et ZucZug. La French Tech Shanghai, Founders Pitch, Green Next.",
         zh: "参访宜家中国和素然（ZucZug）。参加 La French Tech Shanghai、Founders Pitch 和 Green Next 活动。",
+      },
+      {
+        en: "Start2 pitch events and the German Night at WeWork.",
+        fr: "Soirées de pitch Start2 et la German Night au WeWork.",
+        zh: "参加 Start2 路演活动，以及 WeWork 的德国之夜（German Night）。",
+      },
+      {
+        en: "Study trip to Shenzhen: InnovNext, Robot Valley, MuShenzhen and S-Tron, where I tried an exoskeleton. Then my first hackathon.",
+        fr: "Voyage d'études à Shenzhen : InnovNext, Robot Valley, MuShenzhen et S-Tron, où j'ai testé un exosquelette. Puis mon premier hackathon.",
+        zh: "深圳学习之旅：参访 InnovNext、机器人谷、MuShenzhen 和 S-Tron，在那里亲身体验了外骨骼。随后参加了我的第一场黑客松。",
       },
     ],
   },
@@ -382,7 +399,9 @@ export function span(period: string): [number, number] {
 }
 
 // What the site shows: visible entries, most recent start first.
-export const entries = timeline.filter((t) => !t.hidden).sort((a, b) => span(b.period)[0] - span(a.period)[0]);
+export const entries = timeline.filter((t) => !t.hidden && !t.side).sort((a, b) => span(b.period)[0] - span(a.period)[0]);
+// Side jobs, shown small at the bottom of the Experience page.
+export const sideJobs = timeline.filter((t) => t.side && !t.hidden);
 
 // Where I've studied and worked, most recent first.
 export const places = ["Shanghai University", "Ouisub", "TalTech", "Antoo", "Ubiq", "VivaTech", "Epitech", "B'Altech", "NEOMA Business School"];
