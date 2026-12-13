@@ -7,7 +7,7 @@ import { SectionPage, Subhead } from "@/components/section-page";
 import { T, t } from "@/components/t";
 import { period } from "@/lib/period";
 
-export const metadata: Metadata = { title: "Education", description: "NEOMA Business School, Epitech, TalTech in Estonia and Shanghai University: business, technology and entrepreneurship." };
+export const metadata: Metadata = { title: "Education", description: "NEOMA Business School, Epitech, TalTech in Estonia and Shanghai University: business, technology and entrepreneurship.", alternates: { canonical: "/education" } };
 
 const home = education.find((e) => e.main);
 const others = education.filter((e) => !e.main);

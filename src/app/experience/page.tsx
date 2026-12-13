@@ -10,7 +10,7 @@ import { SectionPage, Subhead } from "@/components/section-page";
 import { T, t } from "@/components/t";
 import { period } from "@/lib/period";
 
-export const metadata: Metadata = { title: "Experience", description: "Roles, a hackathon and events: three years in startups and small companies, plus Antoo, the startup I co-founded." };
+export const metadata: Metadata = { title: "Experience", description: "Roles, a hackathon and events: three years in startups and small companies, plus Antoo, the startup I co-founded.", alternates: { canonical: "/experience" } };
 
 // Most recent first, like a CV.
 // Roles, plus the events worth a full card (the hackathon); the smaller events are listed below.

@@ -16,9 +16,8 @@ export const profile = {
   intro:
     "I'm Sacha, a final-year student who has spent three years in startups and small companies, including my own. I'm looking for an end-of-studies internship in a large company with real impact.",
   email: "sacha.mrsse@gmail.com",
-  // Public CV (no phone number). Every "Download CV" link stays hidden while this is null:
-  // drop the PDF at public/cv/sacha-mairesse-cv.pdf, then set the path "/cv/sacha-mairesse-cv.pdf".
-  cv: null as string | null,
+  // Public CV (no phone number). Set to null to hide every "Download CV" link.
+  cv: "/cv/sacha-mairesse-cv.pdf" as string | null,
   links: {
     linkedin: "https://www.linkedin.com/in/sacha-mairesse",
     github: "https://github.com/SachaMrsse",

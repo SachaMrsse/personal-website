@@ -112,9 +112,9 @@ export const timeline: TimelineItem[] = [
         zh: "参加 Start2 路演活动，以及 WeWork 的德国之夜（German Night）。",
       },
       {
-        en: "Study trip to Shenzhen: InnovNext, Robot Valley, MuShenzhen and S-Tron, where I tried an exoskeleton. Then my first hackathon.",
-        fr: "Voyage d'études à Shenzhen : InnovNext, Robot Valley, MuShenzhen et S-Tron, où j'ai testé un exosquelette. Puis mon premier hackathon.",
-        zh: "深圳学习之旅：参访 InnovNext、机器人谷、MuShenzhen 和 S-Tron，在那里亲身体验了外骨骼。随后参加了我的第一场黑客松。",
+        en: "Study trip to Shenzhen: InnovNext, Robot Valley, muShenzhen and S-Tron, where I tried an exoskeleton. Then my first hackathon.",
+        fr: "Voyage d'études à Shenzhen : InnovNext, Robot Valley, muShenzhen et S-Tron, où j'ai testé un exosquelette. Puis mon premier hackathon.",
+        zh: "深圳学习之旅：参访 InnovNext、机器人谷、muShenzhen 和 S-Tron，在那里亲身体验了外骨骼。随后参加了我的第一场黑客松。",
       },
     ],
   },

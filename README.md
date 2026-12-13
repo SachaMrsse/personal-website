@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/SachaMrsse/personal-website/actions/workflows/ci.yml/badge.svg)](https://github.com/SachaMrsse/personal-website/actions/workflows/ci.yml)
 
-**Live: [personal-website-woad-nine-vq2ega04es.vercel.app](https://personal-website-woad-nine-vq2ega04es.vercel.app)**
+**Live: [sachamairesse.com](https://sachamairesse.com)**
 
 My portfolio and online CV. I'm a business school student (NEOMA, Technology Management) working at the meeting point of startups, tech and venture capital. This site tells that story: where I studied, where I worked, what I built and what I like.
 
